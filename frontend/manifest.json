@@ -1,0 +1,25 @@
+{
+  "name": "备考 AI 笔记",
+  "short_name": "备考笔记",
+  "description": "AI 拍照录入错题，自动分类与知识点图谱，间隔重复复习、薄弱点诊断与智能模考。",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2563eb",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "拍照录入", "short_name": "录入", "url": "/#/ingest", "icons": [{ "src": "/static/icon-192.png", "sizes": "192x192" }] },
+    { "name": "今日复习", "short_name": "复习", "url": "/#/review", "icons": [{ "src": "/static/icon-192.png", "sizes": "192x192" }] },
+    { "name": "智能模考", "short_name": "模考", "url": "/#/exam", "icons": [{ "src": "/static/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# 本地数据与密钥（严禁入库）
+backend/data/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite3
+secret.key
+.env
+.env.*
+!.env.example
+.env.local
+*.bak
+backups/
+.testdata/
+# 内部资料：商业化策略、历史方案等，不随仓库发布
+docs/private/
+
+# 测试 / 构建产物
+node_modules/
+dist/
+build/
+java/build/
+
+# 日志与编辑器
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

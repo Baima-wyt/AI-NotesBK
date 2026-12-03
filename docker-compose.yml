@@ -1,0 +1,51 @@
+name: examnotes
+
+services:
+  app:
+    build: .
+    image: examnotes:3.0.0
+    container_name: examnotes-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      EXAM_DATA_DIR: /data
+    volumes:
+      - examnotes-data:/data
+    expose:
+      - "8000"
+    ports:
+      # 只绑定本机，公网入口交给 Nginx / 云负载均衡
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: examnotes-nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/nginx.docker.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/robots.txt"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  examnotes-data:

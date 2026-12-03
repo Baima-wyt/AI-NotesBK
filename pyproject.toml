@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = ["slow: 较慢的用例"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".testdata", "backend/data", "frontend", "java", "python"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B008"]

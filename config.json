@@ -1,0 +1,14 @@
+﻿{
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "model": "qwen3-vl-plus",
+  "text_model": "qwen-plus",
+  "plan_limits": {
+    "free": 30,
+    "pro": 200,
+    "max": 1000
+  },
+  "kp_aliases": {
+    "求导": "导数",
+    "微分": "导数"
+  }
+}

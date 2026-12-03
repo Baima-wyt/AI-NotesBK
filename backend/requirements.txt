@@ -1,0 +1,10 @@
+# 生产依赖（最小集合，纯 Python 包，无前端构建）
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+python-multipart>=0.0.9
+pydantic>=2.0,<3.0
+openai>=1.0,<4.0
+Pillow>=10.0
+
+# 可选：本地 OCR 预筛（显著降低视觉模型成本，约 200MB）
+# 需要时单独安装：pip install -r backend/requirements-ocr.txt

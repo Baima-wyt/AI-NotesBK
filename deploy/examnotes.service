@@ -1,0 +1,59 @@
+# ============================================================================
+# 备考 AI 笔记 · systemd 服务
+#
+# 本文件使用 @APP_DIR@ 占位符，避免硬编码安装目录（换机器/换路径不会漏改）。
+# 安装（把 你的目录 换成实际绝对路径，例如 /opt/examnotes 或 /home/bmahe/examnotes）：
+#
+#   APP_DIR=/opt/examnotes
+#   sed -e "s#@APP_DIR@#$APP_DIR#g" -e "s/^User=examnotes/User=你的运行用户/" \
+#       deploy/examnotes.service | sudo tee /etc/systemd/system/examnotes.service >/dev/null
+#   sudo systemctl daemon-reload && sudo systemctl enable --now examnotes
+#
+# 注意：WorkingDirectory / EnvironmentFile / ExecStart / ReadWritePaths 四处
+#       都来自同一个占位符，必须一起替换；漏掉 ReadWritePaths 时，在
+#       ProtectSystem=strict 下 SQLite 会写入失败（表现为登录 500）。
+# ============================================================================
+
+[Unit]
+Description=ExamNotes AI (备考 AI 笔记系统)
+Documentation=https://your-domain.com
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=examnotes
+Group=examnotes
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=@APP_DIR@/.env
+# 不生成 .pyc（配合 ProtectSystem=strict 的只读代码目录）
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ExecStart=@APP_DIR@/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=3
+TimeoutStopSec=25
+KillSignal=SIGINT
+
+# ---- 资源限制 ----
+MemoryHigh=900M
+MemoryMax=1G
+LimitNOFILE=65535
+UMask=0027
+
+# ---- 安全加固（纵深防御）----
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+ReadWritePaths=@APP_DIR@/data @APP_DIR@/backups
+
+[Install]
+WantedBy=multi-user.target

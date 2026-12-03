@@ -1,0 +1,9 @@
+# 开发 / 测试依赖
+-r requirements.txt
+pytest>=8.0
+httpx>=0.27
+# UI 巡检脚本（tools/ui_check.py）使用
+requests>=2.31
+websocket-client>=1.7
+# 图标生成脚本（tools/make_icons.py）使用，跨平台均有 wheel
+numpy>=1.24

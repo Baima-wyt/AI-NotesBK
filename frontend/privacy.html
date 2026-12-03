@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 · 备考 AI 笔记</title>
+  <style>
+    :root { --bg:#f4f6fb; --card:#fff; --text:#111827; --muted:#6b7280; --line:#e5e7eb; --primary:#2563eb; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0e1320; --card:#171f2f; --text:#e9edf6; --muted:#8b97ab; --line:#263149; --primary:#7aa2ff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    h1 { font-size:22px; margin:0 0 6px; }
+    h2 { font-size:16px; margin:24px 0 8px; }
+    .muted { color:var(--muted); font-size:13px; }
+    a { color:var(--primary); }
+    .note { background:var(--bg); border-radius:10px; padding:10px 12px; font-size:13px; color:var(--muted); margin:12px 0; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0; }
+    th, td { border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
+    th { background:var(--bg); font-weight:600; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/">← 返回应用</a>
+    <a href="/terms">用户协议 →</a>
+  </div>
+  <div class="card">
+    <h1>隐私政策</h1>
+    <div class="muted">更新日期：2026-01-01 · 生效日期：2026-01-01</div>
+
+    <div class="note">
+      本政策为模板，正式对外运营前请补充运营主体、联系方式与数据存储地域，并按《个人信息保护法》
+      《网络安全法》《数据安全法》及生成式 AI 相关规定完成合规评估。
+    </div>
+
+    <h2>一、我们收集的信息</h2>
+    <table>
+      <tr><th>类别</th><th>内容</th><th>用途</th></tr>
+      <tr><td>账号信息</td><td>用户名、密码哈希（PBKDF2 加盐，不可逆）、昵称</td><td>注册、登录、账号安全</td></tr>
+      <tr><td>学习内容</td><td>你上传的题目图片、题干、答案、解析、知识点、笔记</td><td>题目管理、复习、诊断、模考</td></tr>
+      <tr><td>学习记录</td><td>复习时间与评分、模考作答与成绩、配额使用</td><td>间隔重复排程、掌握度分析</td></tr>
+      <tr><td>设备与日志</td><td>IP、请求时间、浏览器 UA、错误日志</td><td>安全审计、故障排查、限流防刷</td></tr>
+      <tr><td>本地存储</td><td>浏览器 localStorage 中的登录令牌与主题偏好</td><td>保持登录状态与界面偏好</td></tr>
+    </table>
+
+    <h2>二、信息如何使用</h2>
+    <ol>
+      <li>提供核心功能：识别题目、建立知识点、安排复习、生成诊断与模考。</li>
+      <li>保障安全：防暴力破解、防滥用、审计管理员操作。</li>
+      <li>改进产品：仅以聚合、去标识化方式统计使用情况（如每日录入量、识别引擎占比）。</li>
+    </ol>
+
+    <h2>三、第三方 AI 服务</h2>
+    <p>为实现题目识别与批改，在你主动使用 AI 录入、举一反三或 AI 批改功能时，我们会将相关<strong>题目图片或文本</strong>发送给你所配置的大模型服务商（如通义千问、DeepSeek、智谱等兼容 OpenAI 协议的接口）。</p>
+    <ul>
+      <li>发送内容不包含你的用户名、密码或邮箱；</li>
+      <li>我们通过哈希去重缓存减少重复调用，并可在管理后台一键关闭 AI；</li>
+      <li>第三方服务商对数据的处理受其自身隐私政策约束，请选择合规的服务商；</li>
+      <li>你可以选择不配置 AI 密钥，此时应用以"人工草稿"方式完全离线可用。</li>
+    </ul>
+
+    <h2>四、存储与安全</h2>
+    <ol>
+      <li>数据默认存储在部署本服务的服务器本地（SQLite 数据库 + 上传目录），不出售、不出租给任何第三方。</li>
+      <li>密码使用 PBKDF2-HMAC-SHA256 加盐存储；登录令牌使用服务端密钥签名，改密/登出后旧令牌立即失效。</li>
+      <li>上传图片会去除 EXIF 等元数据并统一压缩；文件访问需登录鉴权，且仅本人可见。</li>
+      <li>我们建议运营方启用 HTTPS、每日备份与最小权限运行，并限制数据库文件的访问权限。</li>
+    </ol>
+
+    <h2>五、数据保留与删除</h2>
+    <ol>
+      <li>账号存续期间，我们保留你的学习数据以提供服务。</li>
+      <li>你可以随时在「设置 → 数据导出」导出全部数据（JSON / Markdown / Anki CSV）。</li>
+      <li>你可以在「设置 → 注销账号」永久删除账号及全部数据（含题目、复习记录、图片）。删除后不可恢复。</li>
+      <li>安全日志（登录/管理操作）会保留不超过 180 天用于审计，到期自动清理。</li>
+    </ol>
+
+    <h2>六、你的权利</h2>
+    <p>依据《个人信息保护法》，你享有知情权、决定权、查阅复制权、更正权、删除权与可携带权。你可以在应用内自助完成导出、更正与注销，也可通过下方联系方式提出请求。</p>
+
+    <h2>七、未成年人保护</h2>
+    <p>本服务面向备考人群。若你为未满 14 周岁的未成年人，请在监护人同意与指导下使用。我们不会主动收集与服务无关的未成年人个人信息。</p>
+
+    <h2>八、Cookie 与本地存储</h2>
+    <p>本服务不使用第三方广告 Cookie。为保持登录与主题设置，会在浏览器 localStorage 中保存令牌与偏好；你可通过清除浏览器数据移除。</p>
+
+    <h2>九、政策更新</h2>
+    <p>我们可能更新本政策并在应用内公示。重大变更会以显著方式提示。继续使用即表示接受更新后的政策。</p>
+
+    <h2>十、联系我们</h2>
+    <p>隐私相关咨询、投诉或权利请求，请联系：【客服邮箱 / 微信 / 电话】。我们将在 15 个工作日内答复。</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1320" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="AI 拍照录入错题，自动分类与知识点图谱，间隔重复复习、薄弱点诊断与智能模考。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="备考笔记" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>备考 AI 笔记</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/static/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <link rel="stylesheet" href="/static/style.css?v=3.0.4" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">备</span>
+        <span id="siteName">备考 AI 笔记</span>
+      </div>
+      <div class="actions">
+        <span id="statChip" class="chip authed-only"></span>
+        <button id="adminBtn" class="icon-btn authed-only hidden" title="运营后台" aria-label="运营后台">📈</button>
+        <button id="settingsBtn" class="icon-btn authed-only" title="设置" aria-label="设置">⚙</button>
+      </div>
+    </header>
+
+    <main id="view" class="view" role="main"></main>
+
+    <nav class="tabbar" aria-label="主导航">
+      <button data-tab="ingest" class="active"><span class="tab-icon">📥</span><span class="tab-label">录入</span></button>
+      <button data-tab="bank"><span class="tab-icon">📚</span><span class="tab-label">题库</span></button>
+      <button data-tab="review"><span class="tab-icon">🃏</span><span class="tab-label">复习</span></button>
+      <button data-tab="exam"><span class="tab-icon">📝</span><span class="tab-label">模考</span></button>
+      <button data-tab="diagnose"><span class="tab-icon">📊</span><span class="tab-label">诊断</span></button>
+      <button data-tab="graph"><span class="tab-icon">🕸️</span><span class="tab-label">图谱</span></button>
+    </nav>
+  </div>
+
+  <div id="sheetRoot"></div>
+  <div id="dialogRoot"></div>
+  <div id="imageRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;font-family:sans-serif">
+      本应用需要启用 JavaScript 才能使用，请在浏览器设置中开启后刷新。
+    </div>
+  </noscript>
+
+  <script src="/static/math.js?v=3.0.4"></script>
+  <script src="/static/app.js?v=3.0.4"></script>
+</body>
+</html>
